@@ -730,8 +730,24 @@ Terminal 1: Persiapan dan Server GraphQL
 <img width="992" height="810" alt="image" src="https://github.com/user-attachments/assets/02c1328b-abeb-403a-abcf-df227ea5d414" />
 <img width="1895" height="274" alt="image" src="https://github.com/user-attachments/assets/272a3933-cdc3-40cd-99b3-c91a763eff11" />
 
-**Pembahasan** : 
+Terminal 2: Client GraphQL dan Server gRPC
 
+<img width="890" height="808" alt="image" src="https://github.com/user-attachments/assets/b1e6086d-152d-4302-9d93-f81dc0b72451" />
+<img width="1358" height="894" alt="image" src="https://github.com/user-attachments/assets/0ef049f1-7214-43bf-8b87-c753c32d3f43" />
+<img width="1916" height="178" alt="image" src="https://github.com/user-attachments/assets/347a7d5a-34e9-4943-a79a-745442b2105d" />
+<img width="1335" height="841" alt="image" src="https://github.com/user-attachments/assets/4b3448a6-745d-4fe9-a1b9-5c566a9b87bf" />
+<img width="1258" height="712" alt="image" src="https://github.com/user-attachments/assets/bd2b8b11-46b4-420c-be18-8ed91acc2cc8" />
+<img width="945" height="871" alt="image" src="https://github.com/user-attachments/assets/4d0d9e15-be12-4a5f-b95b-41e3f54a4440" />
+<img width="1580" height="673" alt="image" src="https://github.com/user-attachments/assets/d3732b0f-bf3d-4dbf-afc3-a6c87fc09222" />
+<img width="1585" height="693" alt="image" src="https://github.com/user-attachments/assets/f92a0094-9a07-49c4-873f-49e5c13b3fe6" />
+<img width="1890" height="357" alt="image" src="https://github.com/user-attachments/assets/5db47dc9-2314-4cb3-8e8e-daa54804b0bc" />
+
+Terminal 3: Client gRPC dan Pembangunan Ulang Database
+
+<img width="901" height="572" alt="image" src="https://github.com/user-attachments/assets/642d5005-c97c-4690-8a58-ddf5747ac9c4" />
+<img width="943" height="911" alt="image" src="https://github.com/user-attachments/assets/ac9f5f3b-3ec7-456c-b50e-a19f62142cae" />
+<img width="1877" height="537" alt="image" src="https://github.com/user-attachments/assets/2636788f-1b01-44d8-93eb-d4a8a7bf954f" />
+<img width="1876" height="875" alt="image" src="https://github.com/user-attachments/assets/5e9a5886-1293-4612-9b85-83f0cdd2c052" /
 
 <img width="1366" height="869" alt="Screenshot 2026-11-29 035759" src="https://github.com/user-attachments/assets/6e4ed520-2471-4f33-bf73-09c4f40dc087" />
 <img width="1368" height="876" alt="image" src="https://github.com/user-attachments/assets/0da5dfec-f30e-4afd-a95f-5c4b0f224334" />
