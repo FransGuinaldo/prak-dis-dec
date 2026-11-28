@@ -640,4 +640,7 @@ Error: StatusCode.NOT_FOUND - User not found
 
 ## Lampiran: Bukti Tambahan yang Perlu Dilampirkan
 
-- [ ] Screenshot GraphQL Explorer (`http://localhost:8000/graphql`) dengan query `{ sdms { id npp nama aktif gaji } }`
+<img width="1366" height="869" alt="Screenshot 2026-11-29 035759" src="https://github.com/user-attachments/assets/6e4ed520-2471-4f33-bf73-09c4f40dc087" />
+<img width="1368" height="876" alt="image" src="https://github.com/user-attachments/assets/0da5dfec-f30e-4afd-a95f-5c4b0f224334" />
+
+
