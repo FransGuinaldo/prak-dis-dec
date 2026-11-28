@@ -277,11 +277,6 @@ Running strawberry on http://0.0.0.0:8000/graphql 🍓
 > **Catatan:** log di atas masih memakai tabel sementara (`npp VARCHAR`, `gaji` 5500000.5 untuk id 1). Tabel ini kemudian diganti dengan salinan file asli pada Terminal 3. Bagian log yang panjang (instalasi paket, traceback) diringkas dengan tanda `...`.
 ---
 
-<img width="1727" height="911" alt="image" src="https://github.com/user-attachments/assets/730718ca-0a2e-417d-addd-3f272fff14e4" />
-
-**Pembahasan**:
-
-
 ---
 
 ## 4. Terminal 2: Client GraphQL dan Server gRPC
@@ -636,7 +631,82 @@ Gaji  : 5250000.5
 Error: StatusCode.NOT_FOUND - User not found
 ```
 
-## 8. Kesimpulan
+## 8. Pembahasan
+
+8.1 Lingkungan kerja
+Praktikum dikerjakan di Ubuntu dengan uv sebagai pengelola Python dan paket. Setiap komponen (graphql/server, graphql/client, grpc/server, grpc/client) memiliki virtual environment sendiri dengan requirements.txt sendiri. Pemisahan ini mencerminkan prinsip microservices: tiap layanan berdiri sendiri dan dependensinya tidak saling mengganggu. Konsekuensinya, venv aktif harus selalu sesuai direktori kerja dan dinonaktifkan dengan deactivate sebelum pindah direktori.
+Seluruh file dibuat dengan heredoc (cat > file << 'EOF'), sehingga tidak membutuhkan editor teks seperti nano.
+
+8.2 Basis data dan pemetaan tipe data
+
+Tabel asli sdm hanya memiliki id, npp, dan nama. Karena tugas mensyaratkan tipe BOOLEAN dan FLOAT, dua kolom ditambahkan pada salinan database (aktif dan gaji), sedangkan file asli di modul08 tidak diubah. Nilai aktif dan gaji pada salinan adalah data contoh yang diisi lewat UPDATE, bukan data asli.
+
+Tipe data kolom dipetakan ke tiap lapisan sebagai berikut:
+
+Kolom	Tipe SQLite	Python (SQLModel)	GraphQL	Protocol Buffers
+id	INTEGER (primary key)	int | None	Int	int32
+npp	CHAR(6)	str	String	string
+nama	VARCHAR(50)	str	String	string
+aktif	BOOLEAN	bool	Boolean	bool
+gaji	FLOAT	float	Float	double
+
+Beberapa catatan terkait SQLite:
+
+SQLite memakai type affinity, sehingga CHAR(6) dan VARCHAR(50) sama-sama bersifat teks dan panjangnya tidak dibatasi secara ketat. Perbedaan CHAR dan VARCHAR tetap tercatat pada skema, sehingga syarat tipe data pada tugas terpenuhi.
+BOOLEAN disimpan sebagai bilangan bulat 0 atau 1. Pada output SQLite terlihat 1 dan 0, tetapi setelah melewati SQLModel nilainya menjadi True dan False.
+FLOAT disimpan sebagai bilangan real 64-bit. Karena itu pada Protocol Buffers dipilih double, bukan float yang hanya 32-bit, agar nilai seperti 5250000.5 tidak kehilangan presisi.
+
+8.3 GraphQL
+
+Server GraphQL terdiri dari tiga bagian: kelas model Sdm, resolver get_sdms yang menjalankan select(Sdm) ke SQLite, dan kelas Query dengan field sdms yang menghasilkan daftar Sdm. Seluruh akses dilayani melalui satu endpoint, yaitu http://localhost:8000/graphql.
+
+Hal yang teramati selama praktikum:
+
+Server hanya mengenal field yang didefinisikan pada model. Ketika klien meminta aktif dan gaji sebelum model diperbarui, server menolak dengan pesan Cannot query field 'aktif' on type 'Sdm'. Ini menunjukkan bahwa GraphQL bersifat strongly typed: skema adalah kontrak antara klien dan server.
+Klien menentukan sendiri field yang dikembalikan. Query yang meminta id npp nama hanya menghasilkan tiga field itu, dan setelah aktif serta gaji ditambahkan ke query, keduanya ikut dikembalikan. Dengan begitu klien tidak menerima data berlebih (over-fetching).
+Klien gql bekerja secara asinkron (asyncio) melalui AIOHTTPTransport, lalu mengeksekusi query dengan session.execute(query).
+Resolver get_sdms tidak memiliki argumen, sehingga hanya mendukung "ambil semua data", sesuai kebutuhan Tugas 1. Untuk mengambil satu data, resolver perlu diberi argumen seperti id.
+
+8.4 gRPC
+
+Alur kerja gRPC dimulai dari file kontrak service.proto, yang mendefinisikan pesan SdmRequest (berisi id), pesan SdmResponse (berisi id, npp, nama, aktif, gaji), dan layanan SdmService dengan satu RPC GetSdm. File ini dikompilasi dengan grpc_tools.protoc menjadi service_pb2.py (kelas pesan) dan service_pb2_grpc.py (stub klien dan servicer server). Kedua file hasil kompilasi tidak diedit langsung, dan service.proto yang dikompilasi di server dan klien harus identik. Karena itu file proto disalin dari server ke klien dengan cp ../server/service.proto . sebelum dikompilasi.
+
+Hal yang teramati selama praktikum:
+
+Server memakai ThreadPoolExecutor dengan 10 worker dan mendengarkan pada port 50051. Method GetSdm mengambil satu baris berdasarkan id.
+Untuk id yang tidak ada (10000), server mengatur grpc.StatusCode.NOT_FOUND dan detail User not found. Klien menangkapnya sebagai grpc.RpcError, sehingga penanganan galat berjalan melalui status code, bukan lewat isi respons.
+Pada contoh di modul, blok NOT_FOUND memakai user_pb2.SdmResponse(). Nama modul itu tidak ada, sehingga akan menimbulkan NameError. Pada praktikum ini diganti menjadi service_pb2.SdmResponse().
+Server memakai add_insecure_port, yang berarti komunikasi tanpa enkripsi. Ini memadai untuk praktikum di mesin lokal, tetapi untuk produksi diperlukan TLS.
+Karena Tugas 2 hanya meminta satu data per request, respons cukup berupa satu pesan. Untuk mengembalikan seluruh data diperlukan pesan dengan repeated, seperti dijelaskan pada modul.
+
+8.5 Perbandingan GraphQL dan gRPC
+
+Kedua layanan membaca tabel yang sama dan menghasilkan data yang konsisten (gaji id 1 bernilai 5250000.5 pada keduanya), tetapi cara kerjanya berbeda:
+
+Aspek	GraphQL	gRPC
+Kontrak	Skema (kelas Sdm, Query)	File service.proto
+Format data	JSON melalui HTTP	Protocol Buffers (biner)
+Cara klien meminta data	Menulis query dan memilih field	Memanggil method GetSdm pada stub
+Titik akses	Satu endpoint /graphql	Satu method per RPC pada port 50051
+Langkah tambahan	Tidak ada kompilasi	Kompilasi .proto di server dan klien
+Penanganan galat	Pesan galat pada respons	Status code (NOT_FOUND)
+Pengujian interaktif	GraphQL Explorer di browser	Perlu klien (script)
+Cocok untuk	API ke frontend dengan kebutuhan data beragam	Komunikasi antar-service internal
+
+Pada praktikum ini GraphQL dipakai untuk mengambil semua data dan gRPC untuk mengambil satu data, sesuai pembagian tugas. Keduanya dapat melayani kedua kebutuhan: GraphQL dengan menambahkan argumen pada resolver, dan gRPC dengan menambahkan pesan repeated.
+
+8.6 Kendala dan analisis
+typer tidak ditemukan. Perintah strawberry dev membutuhkan extra cli. Solusinya memasang strawberry-graphql[cli]. Peringatan does not have an extra named debug-server pada log muncul karena extra tersebut tidak ada pada Strawberry versi 0.341.3, sehingga tidak berbahaya dan dihapus dari requirements.txt.
+Query gagal karena field belum ada. Kolom aktif dan gaji harus ada di tiga tempat sekaligus: tabel SQLite, model Python, dan (untuk gRPC) service.proto. Bila salah satunya tertinggal, query atau pemanggilan gagal.
+Tabel sementara dan tabel asli. Pada awalnya dipakai tabel buatan sendiri karena file asli belum ditemukan di Ubuntu. Setelah file asli ditemukan lewat find dan skemanya dicek (npp CHAR(6), nama VARCHAR(50)), database dibangun ulang dari salinan file asli sehingga tipe CHAR terpenuhi secara alami. Karena itu output yang memakai tabel sementara (gaji 5500000.5) tidak dipakai sebagai hasil akhir.
+Server harus dijalankan sebelum klien, masing-masing pada terminal terpisah. Setelah database diganti, server perlu di-restart agar membaca data terbaru.
+8.7 Keterbatasan
+Nilai aktif dan gaji adalah data contoh yang dibuat untuk memenuhi syarat tipe data, bukan data kepegawaian sebenarnya.
+Resolver GraphQL belum mendukung filter atau pencarian, dan RPC gRPC hanya mengambil satu data.
+Koneksi gRPC tidak terenkripsi, dan kedua server tidak memiliki autentikasi.
+Tidak ada operasi tulis (tambah, ubah, hapus). Praktikum hanya mencakup operasi baca.
+
+## 9. Kesimpulan
 
 1. Server GraphQL (Strawberry + SQLModel) dan klien `gql` berhasil mengambil seluruh data tabel `sdm`.
 2. File `service.proto` berhasil dikompilasi, dan server serta klien gRPC berhasil mengambil satu data berdasarkan `id`, termasuk penanganan `NOT_FOUND`.
@@ -646,6 +716,7 @@ Error: StatusCode.NOT_FOUND - User not found
 
 ## Lampiran: Bukti Tambahan yang Perlu Dilampirkan
 
+<img width="1727" height="911" alt="image" src="https://github.com/user-attachments/assets/730718ca-0a2e-417d-addd-3f272fff14e4" />
 <img width="1366" height="869" alt="Screenshot 2026-11-29 035759" src="https://github.com/user-attachments/assets/6e4ed520-2471-4f33-bf73-09c4f40dc087" />
 <img width="1368" height="876" alt="image" src="https://github.com/user-attachments/assets/0da5dfec-f30e-4afd-a95f-5c4b0f224334" />
 
