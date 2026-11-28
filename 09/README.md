@@ -35,6 +35,9 @@ praktikum/src/
     └── client/   (service.proto, service_pb2*.py, client.py)
 ```
 
+<img width="516" height="829" alt="image" src="https://github.com/user-attachments/assets/13ef39de-722a-4bfa-bf85-9cf8c5514b06" />
+
+
 ### Skema tabel akhir
 
 ```sql
