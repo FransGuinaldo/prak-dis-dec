@@ -275,6 +275,12 @@ Running strawberry on http://0.0.0.0:8000/graphql 🍓
 ```
 
 > **Catatan:** log di atas masih memakai tabel sementara (`npp VARCHAR`, `gaji` 5500000.5 untuk id 1). Tabel ini kemudian diganti dengan salinan file asli pada Terminal 3. Bagian log yang panjang (instalasi paket, traceback) diringkas dengan tanda `...`.
+---
+
+<img width="1727" height="911" alt="image" src="https://github.com/user-attachments/assets/730718ca-0a2e-417d-addd-3f272fff14e4" />
+
+**Pembahasan**:
+
 
 ---
 
