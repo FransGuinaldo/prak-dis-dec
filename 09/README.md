@@ -4,9 +4,9 @@
 |---|---|
 | **Mata Kuliah / Praktikum** | Praktikum Sistem Terdistribusi dan Terdesentralisasi |
 | **Modul** | Modul 9: Arsitektur Microservices untuk Sistem Terdistribusi (GraphQL dan gRPC) |
-| **Nama** | [ISI NAMA LENGKAP] |
-| **NIM** | [ISI NIM] |
-| **Program Studi** | Informatika, Universitas Teknologi Digital Indonesia |
+| **Nama** | Francisco G I dc Corbafo |
+| **NIM** | 255410003 |
+| **Program Studi** | Informatika|
 | **Dosen Pengampu** | Dr. Bambang Purnomosidi D. P. |
 | **Lingkungan** | Ubuntu, Python 3.14.5 (dikelola `uv` 0.13.10), SQLite 3.46.1 |
 
