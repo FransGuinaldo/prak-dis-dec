@@ -700,6 +700,7 @@ typer tidak ditemukan. Perintah strawberry dev membutuhkan extra cli. Solusinya 
 Query gagal karena field belum ada. Kolom aktif dan gaji harus ada di tiga tempat sekaligus: tabel SQLite, model Python, dan (untuk gRPC) service.proto. Bila salah satunya tertinggal, query atau pemanggilan gagal.
 Tabel sementara dan tabel asli. Pada awalnya dipakai tabel buatan sendiri karena file asli belum ditemukan di Ubuntu. Setelah file asli ditemukan lewat find dan skemanya dicek (npp CHAR(6), nama VARCHAR(50)), database dibangun ulang dari salinan file asli sehingga tipe CHAR terpenuhi secara alami. Karena itu output yang memakai tabel sementara (gaji 5500000.5) tidak dipakai sebagai hasil akhir.
 Server harus dijalankan sebelum klien, masing-masing pada terminal terpisah. Setelah database diganti, server perlu di-restart agar membaca data terbaru.
+
 8.7 Keterbatasan
 Nilai aktif dan gaji adalah data contoh yang dibuat untuk memenuhi syarat tipe data, bukan data kepegawaian sebenarnya.
 Resolver GraphQL belum mendukung filter atau pencarian, dan RPC gRPC hanya mengambil satu data.
@@ -716,7 +717,22 @@ Tidak ada operasi tulis (tambah, ubah, hapus). Praktikum hanya mencakup operasi 
 
 ## Lampiran: Bukti Tambahan yang Perlu Dilampirkan
 
+Terminal 1: Persiapan dan Server GraphQL
+
 <img width="1727" height="911" alt="image" src="https://github.com/user-attachments/assets/730718ca-0a2e-417d-addd-3f272fff14e4" />
+<img width="1520" height="911" alt="image" src="https://github.com/user-attachments/assets/4187efd1-a90c-4b3d-ab40-fb1af1448133" />
+<img width="1447" height="878" alt="image" src="https://github.com/user-attachments/assets/12aab4ad-4388-45af-8c8b-33d7f61b66da" />
+<img width="1405" height="894" alt="image" src="https://github.com/user-attachments/assets/1c255447-9690-4160-a7a6-6c580e2b0885" />
+<img width="1886" height="568" alt="image" src="https://github.com/user-attachments/assets/9c1aae15-4adf-41f3-8f2b-740e25d184b5" />
+<img width="1473" height="845" alt="image" src="https://github.com/user-attachments/assets/45a3ec38-2ce6-4bc9-84fd-5f99eaa0768b" />
+<img width="1876" height="890" alt="image" src="https://github.com/user-attachments/assets/2ef0b7e3-049e-4822-8ef9-8f7e447dabf8" />
+<img width="1503" height="892" alt="image" src="https://github.com/user-attachments/assets/8db95ffb-2966-4d53-9bf4-23f5ee434b6b" />
+<img width="992" height="810" alt="image" src="https://github.com/user-attachments/assets/02c1328b-abeb-403a-abcf-df227ea5d414" />
+<img width="1895" height="274" alt="image" src="https://github.com/user-attachments/assets/272a3933-cdc3-40cd-99b3-c91a763eff11" />
+
+**Pembahasan** : 
+
+
 <img width="1366" height="869" alt="Screenshot 2026-11-29 035759" src="https://github.com/user-attachments/assets/6e4ed520-2471-4f33-bf73-09c4f40dc087" />
 <img width="1368" height="876" alt="image" src="https://github.com/user-attachments/assets/0da5dfec-f30e-4afd-a95f-5c4b0f224334" />
 
