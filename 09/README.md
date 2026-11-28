@@ -55,6 +55,9 @@ CREATE TABLE sdm (id INTEGER PRIMARY KEY, npp CHAR(6), nama VARCHAR(50),
 
 ---
 
+<img width="1498" height="575" alt="image" src="https://github.com/user-attachments/assets/f599fc33-3513-42e6-80f4-443699af67f7" />
+
+
 ## 3. Terminal 1: Persiapan dan Server GraphQL
 
 Isi: instalasi `sqlite3` dan `uv`, struktur direktori, database sementara, venv server GraphQL, kendala `typer`, kendala field `aktif`/`gaji`, dan server berhasil berjalan.
