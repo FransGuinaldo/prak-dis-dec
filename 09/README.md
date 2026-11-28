@@ -748,7 +748,6 @@ Terminal 3: Client gRPC dan Pembangunan Ulang Database
 <img width="943" height="911" alt="image" src="https://github.com/user-attachments/assets/ac9f5f3b-3ec7-456c-b50e-a19f62142cae" />
 <img width="1877" height="537" alt="image" src="https://github.com/user-attachments/assets/2636788f-1b01-44d8-93eb-d4a8a7bf954f" />
 <img width="1876" height="875" alt="image" src="https://github.com/user-attachments/assets/5e9a5886-1293-4612-9b85-83f0cdd2c052" /
-
 <img width="1366" height="869" alt="Screenshot 2026-11-29 035759" src="https://github.com/user-attachments/assets/6e4ed520-2471-4f33-bf73-09c4f40dc087" />
 <img width="1368" height="876" alt="image" src="https://github.com/user-attachments/assets/0da5dfec-f30e-4afd-a95f-5c4b0f224334" />
 
