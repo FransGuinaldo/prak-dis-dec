@@ -32,8 +32,8 @@ cd ~/master/dbms/yugabytedb
 wget https://software.yugabyte.com/releases/2025.2.3.0/yugabyte-2025.2.3.0-b149-linux-x86_64.tar.gz
 ```
 
-> **📸 Screenshot Bagian Penting 1 — Halaman Unduhan / Proses `wget` YugabyteDB LTS:**
-> ![Download YugabyteDB](screenshots/01-download-yugabytedb.png)
+> <img width="1890" height="904" alt="image" src="https://github.com/user-attachments/assets/20be6bfd-0b54-4a67-b40d-eb61e4f948a1" />
+
 
 ---
 
