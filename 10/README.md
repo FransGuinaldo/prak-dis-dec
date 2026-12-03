@@ -77,8 +77,10 @@ Selanjutnya, skrip `post_install.sh` dijalankan untuk memverifikasi integritas p
    yugabyted --help
    ```
 
-   > **📸 Screenshot Bagian Penting 4 — Aktivasi `env` & Output `yugabyted --help`:**
-   > ![Environment Variables](screenshots/04-env-help.png)
+   > <img width="1335" height="869" alt="image" src="https://github.com/user-attachments/assets/9e5acfb5-1888-471c-980b-5e51c0ff8d83" />
+   > <img width="1652" height="535" alt="image" src="https://github.com/user-attachments/assets/371748d4-a4cb-4b47-85ee-b97af2cf1ca9" />
+
+
 
 ---
 
