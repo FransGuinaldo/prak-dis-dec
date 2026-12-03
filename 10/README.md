@@ -54,8 +54,8 @@ Selanjutnya, skrip `post_install.sh` dijalankan untuk memverifikasi integritas p
    ls -la yugabyte*
    ```
 
-   > **📸 Screenshot Bagian Penting 2 — Ekstraksi & Pembuatan Symlink:**
-   > ![Ekstraksi dan Symlink](screenshots/02-extract-symlink.png)
+   > <img width="1641" height="892" alt="image" src="https://github.com/user-attachments/assets/8ce0d3d1-a501-4b73-b675-b593406c6e38" />
+
 
 2. **Menjalankan `post_install.sh` & Pengecekan `ulimit`**
    ```bash
@@ -64,8 +64,8 @@ Selanjutnya, skrip `post_install.sh` dijalankan untuk memverifikasi integritas p
    ```
    Memastikan konfigurasi `/etc/security/limits.conf` memenuhi kebutuhan (misalnya `nofile 1048576`, `nproc 12000`, `core`/`data`/`fsize` `unlimited`) dan melakukan *restart* OS jika ada perubahan.
 
-   > **📸 Screenshot Bagian Penting 3 — Hasil `post_install.sh` (`INSTALL PASSED`):**
-   > ![Post Install](screenshots/03-post-install.png)
+   > <img width="897" height="840" alt="image" src="https://github.com/user-attachments/assets/99341d1b-634a-41c1-a19e-b8930c370baf" />
+
 
 3. **Konfigurasi Environment Variables & Verifikasi CLI**
    ```bash
