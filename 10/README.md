@@ -3,7 +3,7 @@
 
 ---
 
-### Identitas Mahasiswa
+### Disusun Oleh
 * **Mata Kuliah** : Praktikum Sistem Terdistribusi dan Terdesentralisasi
 * **Modul** : Modul 10
 * **Topik** : Data Terdistribusi (Implementasi Kluster & Sharding pada YugabyteDB)
