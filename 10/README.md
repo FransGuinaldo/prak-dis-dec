@@ -122,7 +122,12 @@ Setiap node diberi label topologi lokasi (`--cloud_location`) pada wilayah `aws.
    ```
 
    > **📸 Screenshot Bagian Penting 5 — Status Ketiga Node (`Replication Factor: 3`):**
-   > ![Status 3 Nodes](screenshots/05-cluster-nodes-status.png)
+
+   <img width="1879" height="936" alt="image" src="https://github.com/user-attachments/assets/5eb43948-0e0f-4441-8e39-aed48016ab5d" />
+   <img width="1886" height="878" alt="image" src="https://github.com/user-attachments/assets/82836c46-cb83-46ed-be66-8185340bc08a" />
+<img width="1904" height="883" alt="image" src="https://github.com/user-attachments/assets/7c09443a-4d7b-4df4-af10-a88360e9ec26" />
+
+
 
 4. **Mengatur `data_placement` (`fault_tolerance=zone`) & Memantau Web UI**
    ```bash
