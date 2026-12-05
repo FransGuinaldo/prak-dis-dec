@@ -120,13 +120,10 @@ Setiap node diberi label topologi lokasi (`--cloud_location`) pada wilayah `aws.
 
    yugabyted status --base_dir=${HOME}/var/node3
    ```
-
-   > **📸 Screenshot Bagian Penting 5 — Status Ketiga Node (`Replication Factor: 3`):**
-
-   <img width="1879" height="936" alt="image" src="https://github.com/user-attachments/assets/5eb43948-0e0f-4441-8e39-aed48016ab5d" />
+   
+   <img width="1886" height="920" alt="image" src="https://github.com/user-attachments/assets/4eedbfb8-e310-403f-8d86-8bd9299f8540" />
    <img width="1886" height="878" alt="image" src="https://github.com/user-attachments/assets/82836c46-cb83-46ed-be66-8185340bc08a" />
-<img width="1904" height="883" alt="image" src="https://github.com/user-attachments/assets/7c09443a-4d7b-4df4-af10-a88360e9ec26" />
-
+   <img width="1904" height="883" alt="image" src="https://github.com/user-attachments/assets/7c09443a-4d7b-4df4-af10-a88360e9ec26" />
 
 
 4. **Mengatur `data_placement` (`fault_tolerance=zone`) & Memantau Web UI**
@@ -135,10 +132,10 @@ Setiap node diberi label topologi lokasi (`--cloud_location`) pada wilayah `aws.
      --base_dir=${HOME}/var/node1 \
      --fault_tolerance=zone
    ```
-
-   > **📸 Screenshot Bagian Penting 6 — Konfigurasi `data_placement` & Tampilan YugabyteDB UI (`http://localhost:15433`):**
-   > ![Data Placement](screenshots/06-data-placement.png)
-   > ![YugabyteDB Web UI](screenshots/07-yugabytedb-ui.png)
+   
+   <img width="1867" height="911" alt="Screenshot 2026-12-03 185055" src="https://github.com/user-attachments/assets/b324ddb5-9813-43cb-b3b2-9e2ed8a6ca97" />
+    <img width="1715" height="187" alt="image" src="https://github.com/user-attachments/assets/7f27ca0c-040a-478f-9172-804ac1d08d3e" />
+   
 
 ---
 
@@ -196,8 +193,13 @@ ysqlsh -h 127.0.0.1 -U yugabyte -d yugabyte
    EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM users WHERE user_id = 1;
    ```
 
-   > **📸 Screenshot Bagian Penting 7 — Pembuatan Tabel Range, Properti Tablet, & Hasil `EXPLAIN` Range Sharding:**
-   > ![Range Sharding](screenshots/08-range-sharding-explain.png)
+   <img width="850" height="927" alt="image" src="https://github.com/user-attachments/assets/11727ae0-3aa7-489e-ac5d-bf82c3cc5783" />
+   <img width="689" height="918" alt="image" src="https://github.com/user-attachments/assets/c7f020f2-ba9f-48af-98d1-efd145441b4e" />
+   <img width="689" height="918" alt="image" src="https://github.com/user-attachments/assets/e5e1ef56-dc64-4e65-ba78-69f07190791e" />
+   <img width="651" height="887" alt="image" src="https://github.com/user-attachments/assets/297f6b8e-a321-441a-a64a-90004b23a517" />
+   <img width="675" height="530" alt="image" src="https://github.com/user-attachments/assets/cc4017ea-fa93-4275-8fcf-b4b0318dd057" />
+
+   
 
 2. **Pengujian Hash Sharding (`user_hash`)**
    ```sql
@@ -212,8 +214,8 @@ ysqlsh -h 127.0.0.1 -U yugabyte -d yugabyte
    EXPLAIN (ANALYZE, DIST, COSTS OFF) SELECT * FROM user_hash WHERE id > 2 AND id < 6;
    ```
 
-   > **📸 Screenshot Bagian Penting 8 — Pembuatan Tabel Hash & Hasil `EXPLAIN` Hash Sharding (`Rows Scanned: 6` pada Range Query):**
-   > ![Hash Sharding](screenshots/09-hash-sharding-explain.png)
+   <img width="645" height="917" alt="image" src="https://github.com/user-attachments/assets/7a491832-b3aa-4f30-b34a-bb31baa88b2f" />
+   <img width="659" height="729" alt="image" src="https://github.com/user-attachments/assets/dd11d595-0844-4199-a140-1e80fd6e2ce4" />
 
 ---
 
@@ -229,8 +231,8 @@ yugabyted stop --base_dir=${HOME}/var/node2
 yugabyted stop --base_dir=${HOME}/var/node1
 ```
 
-> **📸 Screenshot Bagian Penting 9 — Proses Shutdown Node 3, Node 2, dan Node 1:**
-> ![Shutdown Cluster](screenshots/10-shutdown-cluster.png)
+<img width="787" height="150" alt="image" src="https://github.com/user-attachments/assets/f6927e96-8740-452c-b599-3386b5c7893b" />
+
 
 ---
 
