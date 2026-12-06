@@ -240,12 +240,12 @@ yugabyted stop --base_dir=${HOME}/var/node1
 ### Pembahasan
 Sebagai bagian dari pendalaman materi basis data terdistribusi, telah diselesaikan kursus dan ujian sertifikasi pada platform **Yugabyte University** (`https://university.yugabyte.com/`).
 
-* **Nama Sertifikasi** : *[Isi Nama Sertifikasi, misal: YugabyteDB Fundamentals]*
-* **Tanggal Perolehan** : *[Isi Tanggal]*
-* **Link Verifikasi** : *[Isi URL Sertifikat/Badge jika ada]*
+* **Nama Sertifikasi** : *[Introduction to Distributed SQL]*
+* **Tanggal Perolehan** : *[05 Desember 2026]*
+* **Link Verifikasi** : *[https://www.credential.net/9087ab3c-5952-48fc-b584-03aae87be05a?username=franciscocorbafo207760]*
+  
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/3ed4a296-cc1a-4342-99bb-90cb432a2ac4" />
 
-> **📸 Screenshot Bagian Penting 10 — Sertifikat Yugabyte University:**
-> ![Sertifikat Yugabyte University](screenshots/11-yugabyte-certificate.png)
 
 ---
 
