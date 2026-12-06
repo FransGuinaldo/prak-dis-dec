@@ -120,10 +120,8 @@ Setiap node diberi label topologi lokasi (`--cloud_location`) pada wilayah `aws.
 
    yugabyted status --base_dir=${HOME}/var/node3
    ```
-   
-   <img width="1886" height="920" alt="image" src="https://github.com/user-attachments/assets/4eedbfb8-e310-403f-8d86-8bd9299f8540" />
-   <img width="1886" height="878" alt="image" src="https://github.com/user-attachments/assets/82836c46-cb83-46ed-be66-8185340bc08a" />
-   <img width="1904" height="883" alt="image" src="https://github.com/user-attachments/assets/7c09443a-4d7b-4df4-af10-a88360e9ec26" />
+
+   <img width="757" height="687" alt="image" src="https://github.com/user-attachments/assets/3a21a7e6-2c58-490d-90e3-451e60dbc806" />
 
 
 4. **Mengatur `data_placement` (`fault_tolerance=zone`) & Memantau Web UI**
@@ -232,6 +230,7 @@ yugabyted stop --base_dir=${HOME}/var/node1
 ```
 
 <img width="787" height="150" alt="image" src="https://github.com/user-attachments/assets/f6927e96-8740-452c-b599-3386b5c7893b" />
+
 
 
 ---
