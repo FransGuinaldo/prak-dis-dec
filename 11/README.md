@@ -352,12 +352,15 @@ Dari praktikum ini juga diperoleh pemahaman mengenai DApps, NFT, DEX, Tokenizati
 
 
 
+
 ### 7.5 Pengaturan Ethereum Sepolia
 
 <img width="1111" height="547" alt="Screenshot 2026-12-17 104342" src="https://github.com/user-attachments/assets/f013063b-8eb6-4b88-86f8-bf56e54636b1" />
 <img width="329" height="311" alt="image" src="https://github.com/user-attachments/assets/85898ee1-4d2c-4f0d-9dac-4f92569b4ffc" />
 <img width="329" height="311" alt="Screenshot 2026-12-17 110505" src="https://github.com/user-attachments/assets/5c37cd40-ad2b-4971-8628-b8c53f61287d" />
 <img width="624" height="267" alt="image" src="https://github.com/user-attachments/assets/efedff9f-04b0-41ee-85ec-f1093a380937" />
+
+
 
 
 ### 7.6 Hasil Permintaan Token Testnet
