@@ -323,31 +323,51 @@ Dari praktikum ini juga diperoleh pemahaman mengenai DApps, NFT, DEX, Tokenizati
 
 ## 7. Dokumentasi Praktikum
 
-Tambahkan screenshot hasil pengerjaan praktikum pada bagian ini.
 
 ### 7.1 Hasil Program Hash SHA-256
 
-<!-- Masukkan screenshot hasil program hash di sini -->
+<img width="1620" height="677" alt="image" src="https://github.com/user-attachments/assets/398feaaa-80b5-4d7e-b378-355c5025c12d" />
+
 
 ### 7.2 Hasil Program Blockchain
 
-<!-- Masukkan screenshot hasil blockchain_demo_01.py di sini -->
+<img width="1013" height="778" alt="image" src="https://github.com/user-attachments/assets/1ba1f368-147a-4321-92b4-7568fa39d9cf" />
+<img width="1128" height="479" alt="image" src="https://github.com/user-attachments/assets/24217114-9dd6-4a39-b36a-9c5284cf9da0" />
+<img width="1107" height="393" alt="image" src="https://github.com/user-attachments/assets/b0992d6d-8325-4413-9c39-cc8d4be5e216" />
+<img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/77d952cd-00e2-4a5a-be51-f9dd95ebe8f1" />
+
 
 ### 7.3 Instalasi MetaMask
+<img width="1193" height="652" alt="image" src="https://github.com/user-attachments/assets/cee5904e-8616-4747-b7fc-cc3163428ede" />
 
-<!-- Masukkan screenshot instalasi MetaMask di sini -->
 
 ### 7.4 Pembuatan Wallet MetaMask
 
-<!-- Masukkan screenshot wallet berhasil dibuat di sini -->
+<img width="1193" height="652" alt="image" src="https://github.com/user-attachments/assets/d85a49d7-66f8-492e-8023-4966ba342a78" />
+<img width="458" height="584" alt="Screenshot 2026-12-17 103506" src="https://github.com/user-attachments/assets/1ba77f81-5d93-4b0f-a84b-e3769abf0487" />
+<img width="556" height="668" alt="Screenshot 2026-12-17 103522" src="https://github.com/user-attachments/assets/f47ab2ae-0b7f-4c0a-95d6-42b57ffddcea" />
+<img width="418" height="628" alt="Screenshot 2026-12-17 103542" src="https://github.com/user-attachments/assets/66c9124c-891c-4dde-a486-df9ba62bc91d" />
+<img width="470" height="621" alt="Screenshot 2026-12-17 103553" src="https://github.com/user-attachments/assets/99708f75-4869-4810-8335-b27d7188a55c" />
+<img width="605" height="845" alt="Screenshot 2026-12-17 103632" src="https://github.com/user-attachments/assets/d7ec7154-980c-4bf3-8619-e4ce86cc36be" />
+
+
 
 ### 7.5 Pengaturan Ethereum Sepolia
 
-<!-- Masukkan screenshot jaringan Sepolia di sini -->
+<img width="1111" height="547" alt="Screenshot 2026-12-17 104342" src="https://github.com/user-attachments/assets/f013063b-8eb6-4b88-86f8-bf56e54636b1" />
+<img width="329" height="311" alt="image" src="https://github.com/user-attachments/assets/85898ee1-4d2c-4f0d-9dac-4f92569b4ffc" />
+<img width="329" height="311" alt="Screenshot 2026-12-17 110505" src="https://github.com/user-attachments/assets/5c37cd40-ad2b-4971-8628-b8c53f61287d" />
+<img width="624" height="267" alt="image" src="https://github.com/user-attachments/assets/efedff9f-04b0-41ee-85ec-f1093a380937" />
+
 
 ### 7.6 Hasil Permintaan Token Testnet
 
-<!-- Masukkan screenshot token berhasil diterima di sini -->
+<img width="1142" height="745" alt="Screenshot 2026-12-17 104418" src="https://github.com/user-attachments/assets/9488ecd1-8bb9-4678-98c8-58434e18438a" />
+<img width="1069" height="651" alt="Screenshot 2026-12-17 104438" src="https://github.com/user-attachments/assets/35340867-c046-4806-85bf-fd1fc7d38e25" />
+<img width="1841" height="768" alt="Screenshot 2026-12-17 104537" src="https://github.com/user-attachments/assets/53b664f1-dc37-4086-9770-266fad7ae88c" />
+<img width="1870" height="729" alt="Screenshot 2026-12-17 104626" src="https://github.com/user-attachments/assets/9d5db68c-a9ac-4fc1-ae7d-561c0a30a6a3" />
+<img width="1198" height="857" alt="Screenshot 2026-12-17 104755" src="https://github.com/user-attachments/assets/b2b8c4d4-1373-43b8-b99e-087a8c322939" />
+
 
 ---
 
